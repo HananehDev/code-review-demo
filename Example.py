@@ -8,14 +8,13 @@ class UserManager:
 
         return None
 
-    def find_user(self, user_id):
-        users = self.load_users()
+    def get_user(self, user_id):
+    user = self.find_user(user_id)
 
-        for user in users:
-            if user["id"] == user_id:
-                return user
+    if user is not None:
+        return user
 
-        return None
+    return None
 
     def load_users(self):
         return [
